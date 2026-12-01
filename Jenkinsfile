@@ -2,7 +2,12 @@
 pipeline {
     agent any
 
+    environment {
+        PYTHON = 'C:\\Users\\dell\\AppData\\Local\\Programs\\Python\\Python310\\python.exe'
+    }
+
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out source code'
@@ -12,19 +17,19 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install -r apache_beam/requirements.txt'
+                bat '"%PYTHON%" -m pip install -r apache_beam/requirements.txt'
             }
         }
 
         stage('Python Syntax Check') {
             steps {
-                bat 'python -m py_compile apache_beam/main.py'
+                bat '"%PYTHON%" -m py_compile apache_beam/main.py'
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                bat 'python -m unittest discover -s tests -v'
+                bat '"%PYTHON%" -m unittest discover -s tests -v'
             }
         }
     }
